@@ -5,6 +5,14 @@ from utils.splitter import split_text
 from utils.vector_store import create_vector_store, get_retriever
 from utils.chatbot import create_rag_chain
 
+import asyncio
+
+try:
+    asyncio.get_running_loop()
+except RuntimeError:
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)
+    
 # ------------------------------------------------
 # Page Config
 # ------------------------------------------------
